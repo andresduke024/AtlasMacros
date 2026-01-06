@@ -1,8 +1,9 @@
-import AtlasMacros
-
-let a = 17
-let b = 25
-
-let (result, code) = #stringify(a + b)
-
-print("The value \(result) was produced by the code \"\(code)\"")
+//import AtlasMacros
+//import SwiftUI
+//
+//@AtlasView
+//struct Test: View {
+//    var body: some View {
+//        Text("Hello, World!")
+//    }
+//}
