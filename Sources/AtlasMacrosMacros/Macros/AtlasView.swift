@@ -19,17 +19,16 @@ public struct AtlasView: MemberMacro {
     ) throws -> [DeclSyntax] {
         let creator: AtlasViewMacroCreator = .init()
         
-        guard creator.isSwiftUIView(declaration) else {
-            creator.diagnoseViewConstraintError(providingMembersOf: declaration, context: context)
-            return []
-        }
+        guard creator.validate(
+            from: attribute,
+            providingMembersOf: declaration,
+            in: context
+        ) else { return [] }
 
-        let arguments = attribute.arguments?.as(LabeledExprListSyntax.self)
-
-        return AtlasViewMember.allCases.compactMap { member in
-            creator.getMember(from: arguments, for: member)
-        }
+        return creator.create(
+            from: attribute,
+            providingMembersOf: declaration,
+            in: context
+        )
     }
 }
-
-
